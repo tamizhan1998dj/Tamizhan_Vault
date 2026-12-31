@@ -35,6 +35,7 @@ A secure, modern personal file, presentation, and productivity vault built with 
    In your Supabase project SQL Editor, run in order:
    - `supabase/migrations/0001_initial_schema.sql`
    - `supabase/migrations/0002_storage_buckets.sql`
+   - `supabase/migrations/0003_upgrade_storage_to_1gb.sql`
 
 4. **Run the development server:**
    ```bash
@@ -59,7 +60,8 @@ A secure, modern personal file, presentation, and productivity vault built with 
 ├── supabase/
 │   └── migrations/
 │       ├── 0001_initial_schema.sql    # Tables, indexes, ownership triggers, RLS policies
-│       └── 0002_storage_buckets.sql   # Private buckets & storage.objects RLS policies
+│       ├── 0002_storage_buckets.sql   # Private buckets & storage.objects RLS policies
+│       └── 0003_upgrade_storage_to_1gb.sql # Upgrade existing vault quotas to 1 GB
 ├── src/
 │   ├── actions/                       # Validated Next.js Server Actions
 │   │   ├── auth.ts

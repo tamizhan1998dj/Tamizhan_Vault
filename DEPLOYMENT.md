@@ -7,10 +7,11 @@ This guide walks through deploying Obsidian Vault using **GitHub Free**, **Supab
 ## 1. Supabase Free Setup
 
 1. Create a free project at [supabase.com](https://supabase.com).
-   - *Free-tier reminders:* 500 MB PostgreSQL database, 1 GB file storage, 50 MB max single upload (Obsidian Vault defaults to 25 MB per file and 100 MB per user quota).
+   - *Free-tier reminders:* 1 GB file storage per project and a 50 MB maximum per object. The vault allows up to 1 GB per user, but Supabase's project-wide storage cap is shared across all users and both buckets.
 2. Open **SQL Editor** and run these migrations in order:
    1. `supabase/migrations/0001_initial_schema.sql`
    2. `supabase/migrations/0002_storage_buckets.sql`
+   3. `supabase/migrations/0003_upgrade_storage_to_1gb.sql`
 3. Verify in **Table Editor** that RLS shows **Enabled** on all 7 tables:
    `profiles`, `user_preferences`, `folders`, `files`, `presentations`, `tasks`, `activity_logs`.
 4. Verify in **Storage** that both `vault-files` and `vault-presentations` are marked **Private**.
@@ -48,7 +49,7 @@ git push -u origin main
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `NEXT_PUBLIC_SITE_URL` (`https://your-app.vercel.app`)
-   - `NEXT_PUBLIC_MAX_UPLOAD_MB` (`25`)
+   - `NEXT_PUBLIC_MAX_UPLOAD_MB` (`50`)
    - *(Optional)* `SUPABASE_SERVICE_ROLE_KEY`
 4. Click **Deploy**.
 5. Once deployed, update **Supabase → Authentication → URL Configuration** with your exact final Vercel domain (`https://...`).
